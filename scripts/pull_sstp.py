@@ -71,7 +71,9 @@ def parse_rows(page):
         )
         if m:
             sstp_host = m.group(1)
-            sstp_port = int(m.group(2)) if m.group(2) else None
+            # No port shown means the default SSTP port 443 (official
+            # howto: append ":port" only when it is not 443).
+            sstp_port = int(m.group(2)) if m.group(2) else 443
         rows.append({
             "country": country,
             "ip": ip_m.group(1),
@@ -103,7 +105,7 @@ def main():
         if key not in seen:
             seen.add(key)
             deduped.append(r)
-    print(f"sstp with explicit port: {len(with_port)}, "
+    print(f"sstp available: {len(with_port)}, "
           f"clean (sessions<={MAX_SESSIONS}): {len(deduped)}")
 
     os.makedirs(DOCS, exist_ok=True)
@@ -133,7 +135,7 @@ def main():
 <title>VPN Gate SSTP clean nodes</title>
 <h1>VPN Gate SSTP clean nodes</h1>
 <p>Updated: {now_bj:%Y-%m-%d %H:%M} Beijing ({now_utc:%Y-%m-%d %H:%M} UTC)
-· scanned {len(rows)} visible rows · {len(with_port)} with SSTP port
+· scanned {len(rows)} visible rows · {len(with_port)} with SSTP
 · {len(deduped)} clean (sessions &le; {MAX_SESSIONS})</p>
 <p>The official page shows only ~100 of several thousand registered relays
 (rotating subset); this is a daily snapshot, not the full registry.</p>
