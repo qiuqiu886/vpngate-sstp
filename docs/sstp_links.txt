@@ -1,7 +1,5 @@
-sstp://vpn:vpn@vpn839025812.opengw.net:995
-sstp://vpn:vpn@vpn372901574.opengw.net:995
-sstp://vpn:vpn@vpn257845930.opengw.net:1256
-sstp://vpn:vpn@vpn667739311.opengw.net:465
-sstp://vpn:vpn@vpn924345481.opengw.net:1460
-sstp://vpn:vpn@vpn956199353.opengw.net:1689
-sstp://vpn:vpn@vpn254219744.opengw.net:1530
+sstp://vpn:vpn@vpn301728836.opengw.net:1591
+sstp://vpn:vpn@vpn812971513.opengw.net:995
+sstp://vpn:vpn@vpn802410318.opengw.net:992
+sstp://vpn:vpn@vpn769612867.opengw.net:995
+sstp://vpn:vpn@vpn532785435.opengw.net:1366
